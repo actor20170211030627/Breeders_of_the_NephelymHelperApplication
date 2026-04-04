@@ -4,11 +4,12 @@
       xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
       xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
       mc:Ignorable="d"
-      Title="魔物娘牧场修改器(Breeders_of_the_Nephelym TRainer)"
       Height="300"
       Width="Auto">
     <Grid>
         <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
@@ -28,44 +29,58 @@
             Background="LightSkyBlue"
             FontSize="13"
             Padding="5"
-            VerticalAlignment="Center"
-            Text=" 选择魔物娘牧场版本(Select Breeders_of_the_Nephelym version):" />
+            Text="请先打开游戏(Pls start game first):" />
         
         <TextBlock
             Grid.Row="1"
             Grid.Column="0"
+            Grid.ColumnSpan="3"
+            Padding="0 20 0 20"
+            Text="&#160;&#160;或( or )" />
+        
+        <TextBlock
+            Grid.Row="2"
+            Grid.Column="0"
+            Grid.ColumnSpan="3"
+            Foreground="White"
+            Background="LightSkyBlue"
+            FontSize="13"
+            Padding="5"
+            VerticalAlignment="Center"
+            Text="手动选择魔物娘牧场版本(Select Breeders_of_the_Nephelym version):" />
+        
+        <TextBlock
+            Grid.Row="3"
+            Grid.Column="0"
             Margin="5 2 0 0"
             Text="1." />
         <TextBlock
-            Grid.Row="1"
+            Grid.Row="3"
             Grid.Column="1"
             Margin="2 2 0 0"
             MinWidth="400"
             Text="魔物娘牧场 0.738 Alpha&#x0A;(Breeders_of_the_Nephelym 0.738 Alpha)" />
         <Button
-            Name="Btn_Version_97"
-            Grid.Row="1"
+            Name="Btn_Version_0738_Alpha"
+            Grid.Row="3"
             Grid.Column="2"
             Content="选择(Go)"
             Click="OnVersionSelectClick" />
         
         <TextBlock
-            Grid.Row="2"
+            Grid.Row="4"
             Grid.Column="0"
-            Visibility="Hidden"
             Margin="5 5 0 0"
             Text="2." />
         <TextBlock
-            Grid.Row="2"
+            Grid.Row="4"
             Grid.Column="1"
-            Visibility="Hidden"
             Margin="2 5 0 0"
-            Text="魔物娘牧场 0.739 Alpha&#x0A;(Breeders_of_the_Nephelym 0.739 Alpha)" />
+            Text="魔物娘牧场 0.762-1&#x0A;(Breeders_of_the_Nephelym 0.762-1)" />
         <Button
-            Name="Btn_Version_98"
-            Grid.Row="2"
+            Name="Btn_Version_0762_1"
+            Grid.Row="4"
             Grid.Column="2"
-            Visibility="Hidden"
             Margin="0 5 0 0"
             Content="选择(Go)"
             Click="OnVersionSelectClick" />

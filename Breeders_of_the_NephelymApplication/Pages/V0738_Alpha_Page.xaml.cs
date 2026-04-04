@@ -4,7 +4,6 @@ using System.Windows.Controls;
 using System.Windows.Media.Imaging;
 using System.Windows.Threading;
 using Breeders_of_the_NephelymHelperApplication.Utils;
-using Gma.System.MouseKeyHook;
 using MessageBox = System.Windows.MessageBox;
 
 namespace Breeders_of_the_NephelymHelperApplication.Pages {
@@ -15,8 +14,8 @@ namespace Breeders_of_the_NephelymHelperApplication.Pages {
         private bool _isProcOpen = false;
         //修改器是否激活
         private bool _isTRainerOpen = true;
-        //冻结钱💰
-        private bool isFreezeMoney = false;
+        //冻结闪亮(Shiny)💰
+        private bool isFreezeShiny = false;
         //冻结五角星⭐️
         private bool isFreezeStar = false;
         //是否取消冻结所有
@@ -24,8 +23,6 @@ namespace Breeders_of_the_NephelymHelperApplication.Pages {
 
 
         private DispatcherTimer _dispatcherTimer;
-
-        private IKeyboardMouseEvents m_GlobalHook;
 
         public V0738_Alpha_Page() {
             InitializeComponent();
@@ -36,52 +33,51 @@ namespace Breeders_of_the_NephelymHelperApplication.Pages {
             InitializeTimer();
             InitializeMouseKeyHook();
 
-            //钱💰Money
-            MemoryDllUtils.BindToUI<int>(TRainerHelper.Money, delegate(string s) {
-                // Console.WriteLine($"钱Money: {s}");
+            //闪亮(Shiny)💰
+            MemoryDllUtils.BindToUI<int>(TRainerV0738_AlphaHelper.Shiny, delegate(string s) {
                 // 使用 Dispatcher 切换到 UI 线程
                 Dispatcher.Invoke(() => {
-                    this.TB_Money.Text = s;
+                    this.TB_Shiny.Text = s;
                 });
             });
             //五角星⭐️Star
-            MemoryDllUtils.BindToUI<int>(TRainerHelper.Star, delegate(string s) {
+            MemoryDllUtils.BindToUI<int>(TRainerV0738_AlphaHelper.Star, delegate(string s) {
                 Dispatcher.Invoke(() => {
                     this.TB_Star.Text = s;
                 });
             });
             //人物等级
-            MemoryDllUtils.BindToUI<int>(TRainerHelper.Level, delegate(string s) {
+            MemoryDllUtils.BindToUI<int>(TRainerV0738_AlphaHelper.Level, delegate(string s) {
                 Dispatcher.Invoke(() => {
                     this.TB_Level.Text = s;
                 });
             });
             //力量💪
-            MemoryDllUtils.BindToUI<int>(TRainerHelper.Strength, delegate(string s) {
+            MemoryDllUtils.BindToUI<int>(TRainerV0738_AlphaHelper.Strength, delegate(string s) {
                 Dispatcher.Invoke(() => {
                     this.TB_Strength.Text = s;
                 });
             });
             //生育力
-            MemoryDllUtils.BindToUI<int>(TRainerHelper.Fertility, delegate(string s) {
+            MemoryDllUtils.BindToUI<int>(TRainerV0738_AlphaHelper.Fertility, delegate(string s) {
                 Dispatcher.Invoke(() => {
                     this.TB_Fertility.Text = s;
                 });
             });
             //魅力👄
-            MemoryDllUtils.BindToUI<int>(TRainerHelper.Allure, delegate(string s) {
+            MemoryDllUtils.BindToUI<int>(TRainerV0738_AlphaHelper.Allure, delegate(string s) {
                 Dispatcher.Invoke(() => {
                     this.TB_Allure.Text = s;
                 });
             });
             //意志力
-            MemoryDllUtils.BindToUI<int>(TRainerHelper.Willpower, delegate(string s) {
+            MemoryDllUtils.BindToUI<int>(TRainerV0738_AlphaHelper.Willpower, delegate(string s) {
                 Dispatcher.Invoke(() => {
                     this.TB_Willpower.Text = s;
                 });
             });
             //敏捷
-            MemoryDllUtils.BindToUI<int>(TRainerHelper.Dexterity, delegate(string s) {
+            MemoryDllUtils.BindToUI<int>(TRainerV0738_AlphaHelper.Dexterity, delegate(string s) {
                 Dispatcher.Invoke(() => {
                     this.TB_Dexterity.Text = s;
                 });
@@ -100,18 +96,18 @@ namespace Breeders_of_the_NephelymHelperApplication.Pages {
             double lustOld = -1, spiritOld = -1;
             double lustStep = this.Slider_Lust.TickFrequency, spiritStep = this.Slider_Spirit.TickFrequency;
             _dispatcherTimer.Tick += delegate(object sender, EventArgs args) {
-                _isProcOpen = MemoryDllUtils.OpenProcess(TRainerHelper.ProcessName);
+                _isProcOpen = MemoryDllUtils.OpenProcess(TRainerV0738_AlphaHelper.ProcessName);
                 if (_isProcOpen) {
                     if (!_isTRainerOpen) return;
 
                     //z轴 ZAxis
-                    // float zAxis = MemoryDllUtils.ReadFloat(TRainerHelper.ZAxis);
+                    // float zAxis = MemoryDllUtils.ReadFloat(TRainerV0738_AlphaHelper.ZAxis);
                     // this.TB_ZAxis.Text = ((int) zAxis).ToString();
                     
                     //if先开游戏🎮并已修改, 再重新打开修改器
                     if (lustOld < 0 && spiritOld < 0) {
-                        lustOld = TRainerHelper.GetLustProgress();
-                        spiritOld = TRainerHelper.GetSpiritProgress();
+                        lustOld = TRainerV0738_AlphaHelper.GetLustProgress();
+                        spiritOld = TRainerV0738_AlphaHelper.GetSpiritProgress();
                         this.Slider_Lust.Value = lustOld;
                         this.Slider_Spirit.Value = spiritOld;
                         return;
@@ -127,21 +123,21 @@ namespace Breeders_of_the_NephelymHelperApplication.Pages {
                     double lustProgress = this.Slider_Lust.Value;
                     bool isLustProgressChanged = Math.Abs(lustProgress - lustOld) > lustStep;
                     if (isLustProgressChanged) {
-                        TRainerHelper.PlayClick();
+                        TRainerV0738_AlphaHelper.PlayClick();
                         lustOld = lustProgress;
                     }
                     //反正都是死循环, 就不用冻结了
-                    TRainerHelper.SetLustProgress((float) lustProgress, false, isLustProgressChanged);
+                    TRainerV0738_AlphaHelper.SetLustProgress((float) lustProgress, false, isLustProgressChanged);
                     
                     //精神力
                     double spiritProgress = this.Slider_Spirit.Value;
                     bool isSpiritChanged = Math.Abs(spiritProgress - spiritOld) > spiritStep;
                     if (isSpiritChanged) {
-                        TRainerHelper.PlayClick();
+                        TRainerV0738_AlphaHelper.PlayClick();
                         spiritOld = spiritProgress;
                     }
                     //反正都是死循环, 就不用冻结了
-                    TRainerHelper.SetSpiritProgress((float) spiritProgress, false, isSpiritChanged);
+                    TRainerV0738_AlphaHelper.SetSpiritProgress((float) spiritProgress, false, isSpiritChanged);
                 } else {
                     Console.WriteLine($"openProcessSuccess: {_isProcOpen}");
                     lustOld = spiritOld = 0;
@@ -161,88 +157,12 @@ namespace Breeders_of_the_NephelymHelperApplication.Pages {
         /// 初始化键盘鼠标hook
         /// </summary>
         private void InitializeMouseKeyHook() {
-            // // Note: for the application hook, use the Hook.AppEvents() instead
-            // m_GlobalHook = Hook.GlobalEvents();
-            // m_GlobalHook.KeyUp += GlobalHookKeyUp;
-            //
-            //
-            // //1. Define key combinations
-            // //                                                               +数字无效???
-            // // Combination combinationMoney = Combination.FromString("Control+0");
-            // // Combination combinationBeer = Combination.FromString("Control+1");
-            // // Key.LeftCtrl;
-            // // Key.D0;
-            // Combination combinationMoney = Combination.TriggeredBy(Keys.D0).With(Keys.Control);
-            // // Combination combinationMoney = Combination.TriggeredBy(Keys.NumPad0).With(Keys.Control);
-            // Combination combinationBeer = Combination.TriggeredBy(Keys.D1).Control();
-            // Combination combinationHeightMinus = Combination.TriggeredBy(Keys.L).Control();
-            //
-            // //2. Define actions
-            // Action actionMoney = () => {
-            //     if (!_isProcOpen) return;
-            //     if (!_isTRainerOpen) return;
-            //     TRainerHelper.MoneyAdd();
-            // };
-            // Action actionBeer = () => {
-            //     if (!_isProcOpen) return;
-            //     if (!_isTRainerOpen) return;
-            //     TRainerHelper.LevelAdd();
-            // };
-            // Action actionHeightMinus = () => {
-            //     if (!_isProcOpen) return;
-            //     if (!_isTRainerOpen) return;
-            //     if (!(ComboBox_XYZDistance.SelectedValue is int value)) return;
-            //     TRainerHelper.ZAxisEdit(false, value);
-            // };
-            //
-            // //3. Assign actions to key combinations
-            // var assignment = new Dictionary<Combination, Action> {
-            //     {combinationMoney, actionMoney},
-            //     {combinationBeer, actionBeer},
-            //     {combinationHeightMinus, actionHeightMinus}
-            // };
-            //
-            // //4. Install listener
-            // // Hook.GlobalEvents().OnCombination(assignment);
-            // m_GlobalHook.OnCombination(assignment);
-        }
-
-        private void GlobalHookKeyUp(object sender, System.Windows.Forms.KeyEventArgs e) {
-            // // KeyCode = Left, KeyData = Left, KeyValue = 37, SuppressKeyPress = False
-            // // KeyCode = Up, KeyData = Up, KeyValue = 38, SuppressKeyPress = False
-            // // KeyCode = Right, KeyData = Right, KeyValue = 39, SuppressKeyPress = False
-            // // KeyCode = Down, KeyData = Down, KeyValue = 40, SuppressKeyPress = False
-            // // Console.WriteLine($"KeyCode = {e.KeyCode}, KeyData = {e.KeyData}, KeyValue = {e.KeyValue}, SuppressKeyPress = {e.SuppressKeyPress}");
-            //
-            // if (!_isProcOpen) return;
-            // if (!_isTRainerOpen) return;
-            //
-            // if (e.KeyCode == Keys.Right) {  //东
-            //     if (!(ComboBox_XYZDistance.SelectedValue is int value)) return;
-            //     TRainerHelper.GoRightOrLeft(true, value);
-            //     return;
-            // }
-            // if (e.KeyCode == Keys.Left) {   //西
-            //     if (!(ComboBox_XYZDistance.SelectedValue is int value)) return;
-            //     TRainerHelper.GoRightOrLeft(false, value);
-            //     return;
-            // }
-            // if (e.KeyCode == Keys.Up) {     //北
-            //     if (!(ComboBox_XYZDistance.SelectedValue is int value)) return;
-            //     TRainerHelper.GoFrontOrBack(true, value);
-            //     return;
-            // }
-            // if (e.KeyCode == Keys.Down) {   //南
-            //     if (!(ComboBox_XYZDistance.SelectedValue is int value)) return;
-            //     TRainerHelper.GoFrontOrBack(false, value);
-            //     return;
-            // }
         }
         
 
         private void Btn_OnClick(object sender, RoutedEventArgs e) {
             
-            TRainerHelper.PlayClick();
+            TRainerV0738_AlphaHelper.PlayClick();
 
             if (!(sender is FrameworkElement fe)) return;
             string name = fe.Name;
@@ -250,9 +170,9 @@ namespace Breeders_of_the_NephelymHelperApplication.Pages {
             //激活修改器(TRainer activate)
             if (name == this.Image_TRainer_State.Name) {
                 _isTRainerOpen = !_isTRainerOpen;
-                Uri uri = TRainerHelper.GetSwitchUri(_isTRainerOpen);
+                Uri uri = TRainerV0738_AlphaHelper.GetSwitchUri(_isTRainerOpen);
                 this.Image_TRainer_State.Source = new BitmapImage(uri);
-                TRainerHelper.PlayActivate(_isTRainerOpen);
+                TRainerV0738_AlphaHelper.PlayActivate(_isTRainerOpen);
                 if (!_isTRainerOpen) {
                     UnfreezeAll();
                 }
@@ -260,73 +180,61 @@ namespace Breeders_of_the_NephelymHelperApplication.Pages {
             }
             //关于
             if (name == this.Btn_About.Name) {
-                MessageBox.Show(TRainerHelper.StrAbout, "说明(explain):");
+                MessageBox.Show(TRainerV0738_AlphaHelper.StrAbout, "说明(explain):");
                 return;
             }
-            //问号❓️❔️
-            // if (name == this.Image_Question_Mark.Name) {
-            //     MessageBox.Show(TRainerHelper.StrBrightness, "亮度修改说明(Brightness explain):");
-            //     return;
-            // }
 
             if (!_isProcOpen) return;
             if (!_isTRainerOpen) return;
             
-            //钱💰
-            if (name == this.Btn_Money.Name) {
-                TRainerHelper.MoneyAdd(1_000);
+            //闪亮(Shiny)💰
+            if (name == this.Btn_Shiny.Name) {
+                TRainerV0738_AlphaHelper.ShinyAdd(1_000);
                 return;
             }
             //五角星⭐️
             if (name == this.Btn_Star.Name) {
-                TRainerHelper.StarAdd(10);
+                TRainerV0738_AlphaHelper.StarAdd(10);
                 return;
             }
             //人物等级
             if (name == this.Btn_Level.Name) {
-                TRainerHelper.LevelAdd(2);
+                TRainerV0738_AlphaHelper.LevelAdd(2);
                 return;
             }
             //力量💪
             if (name == this.Btn_Strength.Name) {
-                TRainerHelper.StrengthAdd(2);
+                TRainerV0738_AlphaHelper.StrengthAdd(2);
                 return;
             }
             //生育力
             if (name == this.Btn_Fertility.Name) {
-                TRainerHelper.FertilityAdd(2);
+                TRainerV0738_AlphaHelper.FertilityAdd(2);
                 return;
             }
             //魅力👄
             if (name == this.Btn_Allure.Name) {
-                TRainerHelper.AllureAdd(2);
+                TRainerV0738_AlphaHelper.AllureAdd(2);
                 return;
             }
             //意志力
             if (name == this.Btn_Willpower.Name) {
-                TRainerHelper.WillpowerAdd(2);
+                TRainerV0738_AlphaHelper.WillpowerAdd(2);
                 return;
             }
             //敏捷
             if (name == this.Btn_Dexterity.Name) {
-                TRainerHelper.DexterityAdd(2);
+                TRainerV0738_AlphaHelper.DexterityAdd(2);
                 return;
             }
             
-            //东
-            // if (name == this.Btn_XAxis_Plus.Name) {
-            //     if (!(ComboBox_XYZDistance.SelectedValue is int value)) return;
-            //     TRainerHelper.GoRightOrLeft(true, value);
-            //     return;
-            // }
-
-            //冻结钱💰
-            if (name == this.Image_Freeze_Money.Name) {
-                isFreezeMoney = !isFreezeMoney;
-                Uri uri = TRainerHelper.GetSwitchUri(isFreezeMoney);
-                this.Image_Freeze_Money.Source = new BitmapImage(uri);
-                TRainerHelper.FreezeMoney(isFreezeMoney);
-                if (isFreezeMoney) {
+            //冻结闪亮(Shiny)💰
+            if (name == this.Image_Freeze_Shiny.Name) {
+                isFreezeShiny = !isFreezeShiny;
+                Uri uri = TRainerV0738_AlphaHelper.GetSwitchUri(isFreezeShiny);
+                this.Image_Freeze_Shiny.Source = new BitmapImage(uri);
+                TRainerV0738_AlphaHelper.FreezeShiny(isFreezeShiny);
+                if (isFreezeShiny) {
                     isUnfreezeAll = false;
                 }
                 return;
@@ -334,9 +242,9 @@ namespace Breeders_of_the_NephelymHelperApplication.Pages {
             //冻结五角星⭐️
             if (name == this.Image_Freeze_Star.Name) {
                 isFreezeStar = !isFreezeStar;
-                Uri uri = TRainerHelper.GetSwitchUri(isFreezeStar);
+                Uri uri = TRainerV0738_AlphaHelper.GetSwitchUri(isFreezeStar);
                 this.Image_Freeze_Star.Source = new BitmapImage(uri);
-                TRainerHelper.FreezeStar(isFreezeStar);
+                TRainerV0738_AlphaHelper.FreezeStar(isFreezeStar);
                 if (isFreezeStar) {
                     isUnfreezeAll = false;
                 }
@@ -350,20 +258,16 @@ namespace Breeders_of_the_NephelymHelperApplication.Pages {
         /// </summary>
         private void UnfreezeAll() {
             if (isUnfreezeAll) return;
-            TRainerHelper.FreezeMoney(false);
-            TRainerHelper.FreezeStar(false);
-            // TRainerHelper.SetLustProgress(false);
-            // TRainerHelper.FreezeSpirit(false);
+            TRainerV0738_AlphaHelper.FreezeShiny(false);
+            TRainerV0738_AlphaHelper.FreezeStar(false);
+            // TRainerV0738_AlphaHelper.SetLustProgress(false);
+            // TRainerV0738_AlphaHelper.FreezeSpirit(false);
             isUnfreezeAll = true;
         }
         
         // 页面卸载时执行 - 这是主要的方法
         private void MyPage_Unloaded(object sender, RoutedEventArgs e) {
             Console.WriteLine("页面卸载 - 在这里清理资源");
-            
-            m_GlobalHook.KeyUp -= GlobalHookKeyUp;
-            //It is recommened to dispose it
-            m_GlobalHook.Dispose();
             
             //停止定时器
             _dispatcherTimer.Stop();

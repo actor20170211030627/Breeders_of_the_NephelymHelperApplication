@@ -151,20 +151,20 @@
                 Grid.Row="1"
                 Grid.Column="1"
                 Width="Auto" Height="20"
-                Source="/Resources/Images/Money.png" />
+                Source="/Resources/Images/Shiny.png" />
             <TextBlock
                 Grid.Row="1"
                 Grid.Column="2"
-                Text="钱(Money):"
+                Text="闪亮(Shiny):"
                 Margin="1" />
             <TextBlock
-                Name="TB_Money"
+                Name="TB_Shiny"
                 Grid.Row="1"
                 Grid.Column="3"
                 Padding="1 0 0 0"
                 Text="100" />
             <Button
-                Name="Btn_Money"
+                Name="Btn_Shiny"
                 Grid.Row="1"
                 Grid.Column="4"
                 Click="Btn_OnClick"
@@ -172,7 +172,7 @@
             <Image
                 Grid.Row="1"
                 Grid.Column="5"
-                Name="Image_Freeze_Money"
+                Name="Image_Freeze_Shiny"
                 Width="35" Height="Auto"
                 HorizontalAlignment="Left"
                 Margin="15 0 0 0"
@@ -356,149 +356,6 @@
                 Click="Btn_OnClick"
                 Content="+2" />
 
-
-            <!-- <Image -->
-            <!--     Grid.Row="9" -->
-            <!--     Grid.Column="1" -->
-            <!--     Width="Auto" Height="20" -->
-            <!--     Source="/Resources/Images/east_west.png" /> -->
-            <!-- ~1~ 东西(East&amp;West): @1@ -->
-            <!-- <TextBlock -->
-            <!--     Grid.Row="9" -->
-            <!--     Grid.Column="2" -->
-            <!--     Text="左右(Left&amp;Right)" -->
-            <!--     Margin="1" /> -->
-            <!-- <TextBlock -->
-            <!--     Name="TB_XAxis" -->
-            <!--     Grid.Row="9" -->
-            <!--     Grid.Column="3" -->
-            <!--     Padding="1 0 0 0" -->
-            <!--     Text="" /> -->
-            <!-- <TextBlock -->
-            <!--     Grid.Row="9" -->
-            <!--     Grid.Column="4" -->
-            <!--     Text="← →" -->
-            <!--     TextAlignment="Center" /> -->
-            <!-- <UniformGrid -->
-            <!--     Grid.Row="9" -->
-            <!--     Grid.Column="5" -->
-            <!--     Rows="1" -->
-            <!--     Columns="2"> -->
-            <!--     ~1~下面这种方式不行, 不知道为什么???@1@ -->
-            <!--     ~1~ Content="{Binding ElementName=ComboBox_XYZDistance, Path=SelectedValue, StringFormat='西(W)+{0}'}" @1@ -->
-            <!--     ~1~ 西(W)+{0} @1@ -->
-            <!--     <Button -->
-            <!--         Name="Btn_XAxis_Minus" -->
-            <!--         Content="{Binding ElementName=ComboBox_XYZDistance, Path=SelectedValue}" -->
-            <!--         ContentStringFormat="左(L)+{0}" -->
-            <!--         Click="Btn_OnClick" /> -->
-            <!--     ~1~ 东(E)+{0} @1@ -->
-            <!--     <Button -->
-            <!--         Name="Btn_XAxis_Plus" -->
-            <!--         Margin="5 0 0 0" -->
-            <!--         Content="{Binding ElementName=ComboBox_XYZDistance, Path=SelectedValue}" -->
-            <!--         ContentStringFormat="右(R)+{0}" -->
-            <!--         Click="Btn_OnClick" /> -->
-            <!-- </UniformGrid> -->
-            <!-- <ComboBox -->
-            <!--     x:Name="ComboBox_XYZDistance" -->
-            <!--     Grid.Row="9" -->
-            <!--     Grid.Column="6" -->
-            <!--     Grid.RowSpan="3" -->
-            <!--     VerticalContentAlignment="Center" -->
-            <!--     HorizontalContentAlignment="Center" -->
-            <!--     Margin="1 0" -->
-            <!--     IsEditable="False" -->
-            <!--     StaysOpenOnEdit="True" -->
-            <!--     SelectedIndex="2" -->
-            <!--     SelectedValue="5" /> -->
-            <!-- -->
-            <!-- -->
-            <!-- <Image -->
-            <!--     Grid.Row="10" -->
-            <!--     Grid.Column="1" -->
-            <!--     Width="Auto" Height="20" -->
-            <!--     Source="/Resources/Images/north_south.png" /> -->
-            <!-- ~1~ 南北(South&amp;North): @1@ -->
-            <!-- <TextBlock -->
-            <!--     Grid.Row="10" -->
-            <!--     Grid.Column="2" -->
-            <!--     Text="前后(Front&amp;Back)" -->
-            <!--     Margin="1" /> -->
-            <!-- <TextBlock -->
-            <!--     Name="TB_YAxis" -->
-            <!--     Grid.Row="10" -->
-            <!--     Grid.Column="3" -->
-            <!--     Padding="1 0 0 0" -->
-            <!--     Text="" /> -->
-            <!-- <TextBlock -->
-            <!--     Grid.Row="10" -->
-            <!--     Grid.Column="4" -->
-            <!--     Text="↕‌" -->
-            <!--     TextAlignment="Center" /> -->
-            <!-- <UniformGrid -->
-            <!--     Grid.Row="10" -->
-            <!--     Grid.Column="5" -->
-            <!--     Rows="1" -->
-            <!--     Columns="2"> -->
-            <!--     ~1~ 南(S)+{0} @1@ -->
-            <!--     <Button -->
-            <!--         Name="Btn_YAxis_Minus" -->
-            <!--         Content="{Binding ElementName=ComboBox_XYZDistance, Path=SelectedValue}" -->
-            <!--         ContentStringFormat="后(B)+{0}" -->
-            <!--         Click="Btn_OnClick" /> -->
-            <!--     ~1~ 北(N)+{0} @1@ -->
-            <!--     <Button -->
-            <!--         Name="Btn_YAxis_Plus" -->
-            <!--         Margin="5 0 0 0" -->
-            <!--         Content="{Binding ElementName=ComboBox_XYZDistance, Path=SelectedValue}" -->
-            <!--         ContentStringFormat="前(F)+{0}" -->
-            <!--         Click="Btn_OnClick" /> -->
-            <!-- </UniformGrid> -->
-            <!-- -->
-            <!-- -->
-            <!-- <Image -->
-            <!--     Grid.Row="11" -->
-            <!--     Grid.Column="1" -->
-            <!--     Width="Auto" Height="20" -->
-            <!--     Source="/Resources/Images/height.png" /> -->
-            <!-- <TextBlock -->
-            <!--     Grid.Row="11" -->
-            <!--     Grid.Column="2" -->
-            <!--     Text="高度(Height)" -->
-            <!--     Margin="1" /> -->
-            <!-- <TextBlock -->
-            <!--     Name="TB_ZAxis" -->
-            <!--     Grid.Row="11" -->
-            <!--     Grid.Column="3" -->
-            <!--     Padding="1 0 0 0" -->
-            <!--     Text="0" /> -->
-            <!-- <TextBlock -->
-            <!--     Grid.Row="11" -->
-            <!--     Grid.Column="4" -->
-            <!--     Padding="5 0" -->
-            <!--     Text="Ctrl + L, Ctrl + H‌" -->
-            <!--     TextAlignment="Center" -->
-            <!--     Margin="1" /> -->
-            <!-- <UniformGrid -->
-            <!--     Grid.Row="11" -->
-            <!--     Grid.Column="5" -->
-            <!--     Rows="1" -->
-            <!--     Columns="2"> -->
-            <!--     <Button -->
-            <!--         Name="Btn_ZAxis_Minus" -->
-            <!--         Content="{Binding ElementName=ComboBox_XYZDistance, Path=SelectedValue}" -->
-            <!--         ContentStringFormat="-{0}" -->
-            <!--         Click="Btn_OnClick" /> -->
-            <!--     <Button -->
-            <!--         Name="Btn_ZAxis_Plus" -->
-            <!--         Margin="5 0 0 0" -->
-            <!--         Content="{Binding ElementName=ComboBox_XYZDistance, Path=SelectedValue}" -->
-            <!--         ContentStringFormat="+{0}" -->
-            <!--         Click="Btn_OnClick" /> -->
-            <!-- </UniformGrid> -->
-
-            
 
             <Border
                 Grid.Row="9"

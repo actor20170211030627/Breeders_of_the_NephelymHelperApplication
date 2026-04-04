@@ -87,9 +87,16 @@
         <Compile Include="Pages\V0738_Alpha_Page.xaml.cs">
           <DependentUpon>V0738_Alpha_Page.xaml</DependentUpon>
         </Compile>
+        <Compile Include="Pages\V0762_1_Page.xaml.cs">
+          <DependentUpon>V0762_1_Page.xaml</DependentUpon>
+        </Compile>
+        <Compile Include="Utils\Md5Utils.cs" />
         <Compile Include="Utils\MemoryDllUtils.cs" />
+        <Compile Include="Utils\MessageBoxUtils.cs" />
+        <Compile Include="Utils\ProcessUtils.cs" />
         <Compile Include="Utils\SoundPlayerUtils.cs" />
-        <Compile Include="Utils\TRainerHelper.cs" />
+        <Compile Include="Utils\TRainerV0738_AlphaHelper.cs" />
+        <Compile Include="Utils\TRainerV0762_1Helper.cs" />
         <Page Include="MainWindow.xaml">
             <Generator>MSBuild:Compile</Generator>
             <SubType>Designer</SubType>
@@ -104,6 +111,7 @@
         </Compile>
         <Page Include="Pages\MainPage.xaml" />
         <Page Include="Pages\V0738_Alpha_Page.xaml" />
+        <Page Include="Pages\V0762_1_Page.xaml" />
     </ItemGroup>
     <ItemGroup>
         <Compile Include="Properties\AssemblyInfo.cs">
@@ -127,21 +135,18 @@
     <ItemGroup>
       <Content Include="app.manifest" />
       <Content Include="Assets\Breeders_of_the_Nephelym.ico" />
-      <Resource Include="Resources\Images\Breeders_of_the_Nephelym.ico" />
       <Resource Include="Resources\Images\Willpower.png" />
       <Resource Include="Resources\Images\HookerLips.png" />
       <Resource Include="Resources\Images\Fertility.png" />
       <Resource Include="Resources\Images\Power.png" />
-      <Resource Include="Resources\Images\Money.png" />
+      <Resource Include="Resources\Images\Shiny.png" />
       <Resource Include="Resources\Images\Star_Blue.png" />
       <Resource Include="Resources\Images\breeders-of-the-nephelym.png" />
       <Resource Include="Resources\Images\Level.png" />
       <Resource Include="Resources\Images\icon_fast_run.png" />
       <Resource Include="Resources\Images\icon_jump.png" />
-      <Resource Include="Resources\Images\question_mark_red.png" />
       <Resource Include="Resources\Medias\00004.wav" />
       <Resource Include="Resources\Medias\click.wav" />
-      <Resource Include="Resources\Medias\process_not_found.xm" />
       <Resource Include="Resources\Images\icon_switch_green2.png">
         <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
       </Resource>

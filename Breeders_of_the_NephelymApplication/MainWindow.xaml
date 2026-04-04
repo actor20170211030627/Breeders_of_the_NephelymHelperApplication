@@ -4,12 +4,11 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         mc:Ignorable="d"
-        Title="魔物娘牧场修改器(Breeders_of_the_Nephelym TRainer)-actor2015(v1.0.0)"
+        Title="魔物娘牧场修改器(Breeders_of_the_Nephelym TRainer)-actor2015(v1.1.0)"
         Height="Auto"
         Width="Auto"
         Background="White"
-        SizeToContent="WidthAndHeight"
-        Icon="Resources/Images/Breeders_of_the_Nephelym.ico">
+        SizeToContent="WidthAndHeight">
     <ScrollViewer>
         <!-- 右侧内容区域 -->
         <Frame

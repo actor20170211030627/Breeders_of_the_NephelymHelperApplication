@@ -1,0 +1,407 @@
+﻿<Page x:Class="Breeders_of_the_NephelymHelperApplication.Pages.V0762_1_Page"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      xmlns:local="clr-namespace:Breeders_of_the_NephelymHelperApplication.Pages"
+      mc:Ignorable="d"
+      Height="Auto"
+      Width="Auto">
+
+    <StackPanel Orientation="Vertical">
+        <!--Top-->
+        <DockPanel
+            Background="LightSkyBlue"
+            Height="Auto">
+            <TextBlock
+                Foreground="White"
+                FontSize="13"
+                TextAlignment="Center"
+                Text="游戏运行状态&#x0A;(Game running state):"
+                Margin="5,5" />
+            <Border
+                Name="Border_Running"
+                Height="Auto"
+                Width="Auto"
+                VerticalAlignment="Center"
+                Visibility="Collapsed"
+                BorderThickness="1"
+                BorderBrush="Green"
+                Background="ForestGreen"
+                CornerRadius="10">
+                <TextBlock
+                    Text="✅运行中"
+                    Padding="5 2 5 2"
+                    Foreground="White" />
+            </Border>
+            <Border
+                Name="Border_Stopped"
+                Height="Auto"
+                Width="Auto"
+                VerticalAlignment="Center"
+                BorderThickness="1"
+                BorderBrush="DarkRed"
+                Background="Red"
+                CornerRadius="10">
+                <TextBlock
+                    Text="❌未发现游戏"
+                    Padding="5 2 5 2"
+                    Foreground="White" />
+            </Border>
+
+            <StackPanel
+                Orientation="Horizontal"
+                HorizontalAlignment="Right">
+                <TextBlock
+                    Foreground="White"
+                    Margin="0 0 10 0"
+                    TextAlignment="Center"
+                    VerticalAlignment="Center"
+                    FontSize="13">
+                    激活修改器(TRainer activate)<LineBreak />
+                    <Image
+                        Name="Image_TRainer_State"
+                        Width="35" Height="Auto"
+                        MouseLeftButtonDown="Btn_OnClick"
+                        Source="/Resources/Images/icon_switch_green2.png" />
+                </TextBlock>
+                <Button
+                    Name="Btn_About"
+                    Width="80"
+                    Height="22"
+                    Click="Btn_OnClick"
+                    Margin="0 0 2 0"
+                    Content="关于(About)" />
+            </StackPanel>
+        </DockPanel>
+
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <!-- rows = 9 -->
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition />
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition />
+            </Grid.ColumnDefinitions>
+
+            <Image
+                Grid.Row="0"
+                Grid.Column="0"
+                Grid.RowSpan="5"
+                Width="150"
+                Source="/Resources/Images/breeders-of-the-nephelym.png" />
+
+            <TextBlock
+                Grid.Row="0"
+                Grid.Column="2"
+                Foreground="Red"
+                TextAlignment="Center"
+                VerticalAlignment="Center"
+                Text="项目(Property)" />
+            <TextBlock
+                Grid.Row="0"
+                Grid.Column="3"
+                Foreground="Red"
+                VerticalAlignment="Center"
+                Text="当前值(Value)">
+                <!-- 当前值&#x0A;(Value) -->
+            </TextBlock>
+            <TextBlock
+                Grid.Row="0"
+                Grid.Column="4"
+                Margin="5 0 0 0"
+                TextAlignment="Center"
+                Foreground="Red"
+                VerticalAlignment="Center"
+                Text="点击加点(Click2+)" />
+            <TextBlock
+                Grid.Row="0"
+                Grid.Column="5"
+                Margin="5 0 0 0"
+                TextAlignment="Center"
+                Foreground="Red"
+                VerticalAlignment="Center"
+                Text="冻结当前值(Freeze)" />
+
+
+            <Image
+                Grid.Row="1"
+                Grid.Column="1"
+                Width="Auto" Height="20"
+                Source="/Resources/Images/Shiny.png" />
+            <TextBlock
+                Grid.Row="1"
+                Grid.Column="2"
+                Text="闪亮(Shiny):"
+                Margin="1" />
+            <TextBlock
+                Name="TB_Shiny"
+                Grid.Row="1"
+                Grid.Column="3"
+                Padding="1 0 0 0"
+                Text="100" />
+            <Button
+                Name="Btn_Shiny"
+                Grid.Row="1"
+                Grid.Column="4"
+                Click="Btn_OnClick"
+                Content="+1000" />
+            <Image
+                Grid.Row="1"
+                Grid.Column="5"
+                Name="Image_Freeze_Shiny"
+                Width="35" Height="Auto"
+                HorizontalAlignment="Left"
+                Margin="15 0 0 0"
+                MouseLeftButtonDown="Btn_OnClick"
+                Source="/Resources/Images/icon_switch_lightyellow.png" />
+
+
+            <Image
+                Grid.Row="2"
+                Grid.Column="1"
+                Width="Auto" Height="20"
+                Source="/Resources/Images/Star_Blue.png" />
+            <TextBlock
+                Grid.Row="2"
+                Grid.Column="2"
+                Text="五角星(Star):"
+                Margin="1" />
+            <TextBlock
+                Name="TB_Star"
+                Grid.Row="2"
+                Grid.Column="3"
+                Padding="1 0 0 0"
+                Text="100" />
+            <Button
+                Name="Btn_Star"
+                Grid.Row="2"
+                Grid.Column="4"
+                Click="Btn_OnClick"
+                Content="+10" />
+            <Image
+                Grid.Row="2"
+                Grid.Column="5"
+                Name="Image_Freeze_Star"
+                Width="35" Height="Auto"
+                HorizontalAlignment="Left"
+                Margin="15 0 0 0"
+                MouseLeftButtonDown="Btn_OnClick"
+                Source="/Resources/Images/icon_switch_lightyellow.png" />
+
+
+            <Image
+                Grid.Row="3"
+                Grid.Column="1"
+                Width="Auto" Height="20"
+                Source="/Resources/Images/Level.png" />
+            <TextBlock
+                Grid.Row="3"
+                Grid.Column="2"
+                Text="人物等级(Level):"
+                Margin="1" />
+            <TextBlock
+                Name="TB_Level"
+                Grid.Row="3"
+                Grid.Column="3"
+                Padding="1 0 0 0"
+                Text="100" />
+            <Button
+                Name="Btn_Level"
+                Grid.Row="3"
+                Grid.Column="4"
+                Click="Btn_OnClick"
+                Content="+2" />
+
+
+            <Image
+                Grid.Row="4"
+                Grid.Column="1"
+                Width="Auto" Height="20"
+                Source="/Resources/Images/HookerLips.png" />
+            <TextBlock
+                Grid.Row="4"
+                Grid.Column="2"
+                Text="性欲(Libido):"
+                Margin="1" />
+            <TextBlock
+                Name="TB_Libido"
+                Grid.Row="4"
+                Grid.Column="3"
+                Padding="1 0 0 0"
+                Text="100" />
+            <Button
+                Name="Btn_Libido"
+                Grid.Row="4"
+                Grid.Column="4"
+                Click="Btn_OnClick"
+                Content="+2" />
+
+            
+            <Image
+                Grid.Row="5"
+                Grid.Column="1"
+                Width="Auto" Height="20"
+                Source="/Resources/Images/Fertility.png" />
+            <TextBlock
+                Grid.Row="5"
+                Grid.Column="2"
+                Text="生育力(Fertility):"
+                Margin="1" />
+            <TextBlock
+                Name="TB_Fertility"
+                Grid.Row="5"
+                Grid.Column="3"
+                Padding="1 0 0 0"
+                Text="100" />
+            <Button
+                Name="Btn_Fertility"
+                Grid.Row="5"
+                Grid.Column="4"
+                Click="Btn_OnClick"
+                Content="+2" />
+            
+            
+            <Image
+                Grid.Row="6"
+                Grid.Column="1"
+                Width="Auto" Height="20"
+                Source="/Resources/Images/Willpower.png" />
+            <TextBlock
+                Grid.Row="6"
+                Grid.Column="2"
+                Text="资质(Aptitude):"
+                Margin="1" />
+            <TextBlock
+                Name="TB_Aptitude"
+                Grid.Row="6"
+                Grid.Column="3"
+                Padding="1 0 0 0"
+                Text="100" />
+            <Button
+                Name="Btn_Aptitude"
+                Grid.Row="6"
+                Grid.Column="4"
+                Click="Btn_OnClick"
+                Content="+2" />
+
+
+            <Border
+                Grid.Row="9"
+                Grid.Column="1"
+                Width="Auto" Height="20"
+                Margin="1.5"
+                BorderThickness="0"
+                CornerRadius="0 0 0 0"
+                BorderBrush="Black">
+                <Border.Background>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                        <GradientStop Color="#BB5332" Offset="0.0" />
+                        <GradientStop Color="#F27D55" Offset="0.5" />
+                        <GradientStop Color="#FF763A" Offset="1.0" />
+                    </LinearGradientBrush>
+                </Border.Background>
+            </Border>
+            <TextBlock
+                Grid.Row="9"
+                Grid.Column="2"
+                TextAlignment="Center"
+                Text="欲望&#x0A;(Lust)"
+                Margin="1" />
+            <!-- <Slider -->
+            <!--     Name="Slider_Lust" -->
+            <!--     Grid.Row="9" -->
+            <!--     Grid.Column="4" -->
+            <!--     Height="Auto" -->
+            <!--     VerticalAlignment="Center" -->
+            <!--     Maximum="1" -->
+            <!--     Minimum="0" -->
+            <!--     Value="0" -->
+            <!--     TickFrequency="0.01" -->
+            <!--     IsMoveToPointEnabled="True" /> -->
+            <!-- <Label -->
+            <!--     Grid.Row="9" -->
+            <!--     Grid.Column="4" -->
+            <!--     HorizontalAlignment="Center" -->
+            <!--     VerticalAlignment="Center" -->
+            <!--     IsHitTestVisible="False" -->
+            <!--     Content="{Binding ElementName=Slider_Lust, Path=Value}" -->
+            <!--     ContentStringFormat="{}{0:P0}" /> -->
+            <Image
+                Grid.Row="9"
+                Grid.Column="5"
+                Name="Image_Freeze_Lust"
+                Width="35" Height="Auto"
+                HorizontalAlignment="Left"
+                Margin="15 0 0 0"
+                MouseLeftButtonDown="Btn_OnClick"
+                Source="/Resources/Images/icon_switch_lightyellow.png" />
+            
+            <Border
+                Grid.Row="10"
+                Grid.Column="1"
+                Width="Auto" Height="20"
+                Margin="1.5"
+                BorderThickness="0"
+                CornerRadius="0 0 0 0"
+                BorderBrush="Black">
+                <Border.Background>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                        <GradientStop Color="#469FB7" Offset="0.0" />
+                        <GradientStop Color="#45B6D4" Offset="0.5" />
+                        <GradientStop Color="#49D6FF" Offset="1.0" />
+                    </LinearGradientBrush>
+                </Border.Background>
+            </Border>
+            <TextBlock
+                Grid.Row="10"
+                Grid.Column="2"
+                TextAlignment="Center"
+                Text="精神力&#x0A;(Spirit)"
+                Margin="1" />
+            <Slider
+                Name="Slider_Spirit"
+                Grid.Row="10"
+                Grid.Column="4"
+                Height="Auto"
+                VerticalAlignment="Center"
+                Maximum="1"
+                Minimum="0"
+                Value="0"
+                TickFrequency="0.01"
+                IsMoveToPointEnabled="True" />
+            <Label
+                Grid.Row="10"
+                Grid.Column="4"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                IsHitTestVisible="False"
+                Content="{Binding ElementName=Slider_Spirit, Path=Value}"
+                ContentStringFormat="{}{0:P0}" />
+        </Grid>
+    </StackPanel>
+</Page>
